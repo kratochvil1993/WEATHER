@@ -271,7 +271,6 @@ i.bi {
 .btn-glass:hover {
   background: var(--glass-hover-bg);
   color: #fff;
-  transform: translateY(-2px);
 }
 
 .btn-glass.active {
