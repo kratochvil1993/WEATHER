@@ -567,6 +567,16 @@ i.bi {
   background: rgba(0, 0, 0, 0.2); /* Darker base for map */
 }
 
+/* Tmavý vzhled podkladu OpenStreetMap (radar zůstává v původních barvách) */
+.dark-tiles {
+  filter: invert(1) hue-rotate(180deg) brightness(0.9) contrast(0.9) saturate(0.4);
+}
+
+/* Bez tohoto jsou v Chromu vidět linky mezi dlaždicemi */
+.leaflet-container img.leaflet-tile {
+  mix-blend-mode: normal;
+}
+
 /* Customizing Leaflet Controls for Dark Theme */
 .leaflet-container {
   background: #111 !important;
