@@ -1,4 +1,4 @@
-const CACHE_NAME = "weather-app-v7";
+const CACHE_NAME = "weather-app-v8";
 const ASSETS_TO_CACHE = [
   "./",
   "index.html",
@@ -15,6 +15,8 @@ const ASSETS_TO_CACHE = [
   "fav/favicon.svg",
   "fav/favicon.ico",
   "fav/apple-touch-icon.png",
+  "fav/web-app-manifest-192x192.png",
+  "fav/web-app-manifest-512x512.png",
   // External resources (fonts, icons, scripts)
   "https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css",
   "https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css",
