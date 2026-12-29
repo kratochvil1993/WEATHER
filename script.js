@@ -1643,7 +1643,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
           // Prepare layers (hidden by default)
           frames.forEach(frame => {
-              const layer = L.tileLayer(`https://tilecache.rainviewer.com/v2/radar/${frame.time}/256/{z}/{x}/{y}/2/1_1.png`, {
+              const layer = L.tileLayer(`https://tilecache.rainviewer.com${frame.path}/256/{z}/{x}/{y}/2/1_1.png`, {
                   opacity: 0.8,
                   maxZoom: 10,
                   maxNativeZoom: 6,
