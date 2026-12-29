@@ -1850,9 +1850,16 @@ document.addEventListener("DOMContentLoaded", () => {
     // Sync ambient weather (theme and background) for current location
     syncAmbientWeather(lat, lon);
 
-    // Fetch Data for 1993, 2000, 2023, 2024 and 2025
+    // Archiv má zpoždění cca 5 dní, proto končíme o 5 dní dříve než dnes
+    const endDate = new Date(Date.now() - 5 * 24 * 60 * 60 * 1000)
+      .toISOString()
+      .slice(0, 10);
+    const latestYear = Number(endDate.slice(0, 4));
+    // Poslední tři roky + 2000 a 1993 pro srovnání
+    const years = [latestYear, latestYear - 1, latestYear - 2, 2000, 1993];
+
     // Using archive-api.open-meteo.com
-    const url = `https://archive-api.open-meteo.com/v1/archive?latitude=${lat}&longitude=${lon}&start_date=1993-01-01&end_date=2025-12-31&daily=temperature_2m_mean,temperature_2m_max&timezone=auto`;
+    const url = `https://archive-api.open-meteo.com/v1/archive?latitude=${lat}&longitude=${lon}&start_date=1993-01-01&end_date=${endDate}&daily=temperature_2m_mean,temperature_2m_max&timezone=auto`;
 
     fetch(url)
       .then((res) => {
@@ -1863,7 +1870,7 @@ document.addEventListener("DOMContentLoaded", () => {
         loadingChart.classList.add("d-none");
         chartCanvasMean.classList.remove("d-none");
         chartCanvasMax.classList.remove("d-none");
-        processAndRenderChart(data.daily);
+        processAndRenderChart(data.daily, years);
       })
       .catch((err) => {
         console.error(err);
@@ -1875,8 +1882,9 @@ document.addEventListener("DOMContentLoaded", () => {
   /**
    * Zpracuje a vykreslí historické teplotní grafy
    * @param {Object} dailyData - Denní historická data
+   * @param {Array<number>} years - Zobrazené roky od nejnovějšího
    */
-  function processAndRenderChart(dailyData) {
+  function processAndRenderChart(dailyData, years) {
     const monthNames = [
       "Leden",
       "Únor",
@@ -1892,238 +1900,78 @@ document.addEventListener("DOMContentLoaded", () => {
       "Prosinec",
     ];
 
-    // Arrays for Mean Temps (2025, 2024, 2023, 2000, 1993)
-    const monthlySums2025 = new Array(12).fill(0);
-    const monthlyCounts2025 = new Array(12).fill(0);
-    const monthlySums2024 = new Array(12).fill(0);
-    const monthlyCounts2024 = new Array(12).fill(0);
-    const monthlySums2023 = new Array(12).fill(0);
-    const monthlyCounts2023 = new Array(12).fill(0);
-    const monthlySums2000 = new Array(12).fill(0);
-    const monthlyCounts2000 = new Array(12).fill(0);
-    const monthlySums1993 = new Array(12).fill(0);
-    const monthlyCounts1993 = new Array(12).fill(0);
-
-    // Arrays for Max Temps (2025, 2024, 2023, 2000 & 1993)
-    const monthlyMaxes2025 = new Array(12).fill(-Infinity);
-    const monthlyMaxes2024 = new Array(12).fill(-Infinity);
-    const monthlyMaxes2023 = new Array(12).fill(-Infinity);
-    const monthlyMaxes2000 = new Array(12).fill(-Infinity);
-    const monthlyMaxes1993 = new Array(12).fill(-Infinity);
+    const stats = years.map(() => ({
+      sums: new Array(12).fill(0),
+      counts: new Array(12).fill(0),
+      maxes: new Array(12).fill(null),
+    }));
 
     dailyData.time.forEach((dateStr, index) => {
-      const date = new Date(dateStr);
-      const month = date.getMonth(); // 0-11
-      const year = date.getFullYear();
+      const year = Number(dateStr.slice(0, 4));
+      const month = Number(dateStr.slice(5, 7)) - 1; // 0-11
+      const entry = stats[years.indexOf(year)];
+      if (!entry) return;
 
       const tempMean = dailyData.temperature_2m_mean[index];
       const tempMax = dailyData.temperature_2m_max[index];
 
-      // Process Mean
       if (tempMean !== null && tempMean !== undefined) {
-        if (year === 2025) {
-          monthlySums2025[month] += tempMean;
-          monthlyCounts2025[month]++;
-        } else if (year === 2024) {
-          monthlySums2024[month] += tempMean;
-          monthlyCounts2024[month]++;
-        } else if (year === 2023) {
-          monthlySums2023[month] += tempMean;
-          monthlyCounts2023[month]++;
-        } else if (year === 2000) {
-          monthlySums2000[month] += tempMean;
-          monthlyCounts2000[month]++;
-        } else if (year === 1993) {
-          monthlySums1993[month] += tempMean;
-          monthlyCounts1993[month]++;
-        }
+        entry.sums[month] += tempMean;
+        entry.counts[month]++;
       }
 
-      // Process Max
       if (tempMax !== null && tempMax !== undefined) {
-        if (year === 2025) {
-          if (tempMax > monthlyMaxes2025[month])
-            monthlyMaxes2025[month] = tempMax;
-        } else if (year === 2024) {
-          if (tempMax > monthlyMaxes2024[month])
-            monthlyMaxes2024[month] = tempMax;
-        } else if (year === 2023) {
-          if (tempMax > monthlyMaxes2023[month])
-            monthlyMaxes2023[month] = tempMax;
-        } else if (year === 2000) {
-          if (tempMax > monthlyMaxes2000[month])
-            monthlyMaxes2000[month] = tempMax;
-        } else if (year === 1993) {
-          if (tempMax > monthlyMaxes1993[month])
-            monthlyMaxes1993[month] = tempMax;
-        }
+        if (entry.maxes[month] === null || tempMax > entry.maxes[month])
+          entry.maxes[month] = tempMax;
       }
     });
 
-    const calcAvg = (sums, counts) =>
+    const meanData = stats.map(({ sums, counts }) =>
       sums.map((sum, i) =>
         counts[i] > 0 ? (sum / counts[i]).toFixed(1) : null,
-      );
-    const meanData2025 = calcAvg(monthlySums2025, monthlyCounts2025);
-    const meanData2024 = calcAvg(monthlySums2024, monthlyCounts2024);
-    const meanData2023 = calcAvg(monthlySums2023, monthlyCounts2023);
-    const meanData2000 = calcAvg(monthlySums2000, monthlyCounts2000);
-    const meanData1993 = calcAvg(monthlySums1993, monthlyCounts1993);
+      ),
+    );
+    const maxData = stats.map(({ maxes }) => maxes);
 
-    // Clean up -Infinity if no data
-    const cleanupMax = (arr) =>
-      arr.map((max) => (max === -Infinity ? null : max));
-    const maxData2025 = cleanupMax(monthlyMaxes2025);
-    const maxData2024 = cleanupMax(monthlyMaxes2024);
-    const maxData2023 = cleanupMax(monthlyMaxes2023);
-    const maxData2000 = cleanupMax(monthlyMaxes2000);
-    const maxData1993 = cleanupMax(monthlyMaxes1993);
+    // Barvy v pořadí podle pole years: [r, g, b]
+    const colors = [
+      [255, 255, 255], // nejnovější rok
+      [0, 188, 212], // Cyan
+      [156, 39, 176], // Purple
+      [76, 175, 80], // Green
+      [255, 235, 59], // Yellow
+    ];
 
-    // Render Mean Chart (White vs Cyan vs Purple vs Green vs Yellow) - 2025 vs 2024 vs 2023 vs 2000 vs 1993
+    const buildDatasets = (data, palette) =>
+      years.map((year, i) => {
+        const rgb = palette[i].join(", ");
+        return {
+          label: String(year),
+          data: data[i],
+          borderColor: `rgb(${rgb})`,
+          backgroundColor: `rgba(${rgb}, ${i === 0 ? 0.2 : 0.1})`,
+          borderWidth: 3,
+          pointBackgroundColor: `rgb(${rgb})`,
+          pointBorderColor: `rgba(${rgb}, 0.5)`,
+          pointRadius: 5,
+          pointHoverRadius: 7,
+          fill: true,
+          tension: 0.4,
+        };
+      });
+
     renderChart(
       "temperatureChart",
       monthNames,
-      [
-        {
-          label: "2025",
-          data: meanData2025,
-          borderColor: "#ffffff",
-          backgroundColor: "rgba(255, 255, 255, 0.2)",
-          borderWidth: 3,
-          pointBackgroundColor: "#ffffff",
-          pointBorderColor: "rgba(255,255,255,0.5)",
-          pointRadius: 5,
-          pointHoverRadius: 7,
-          fill: true,
-          tension: 0.4,
-        },
-        {
-          label: "2024",
-          data: meanData2024,
-          borderColor: "#00bcd4", // Cyan
-          backgroundColor: "rgba(0, 188, 212, 0.1)",
-          borderWidth: 3,
-          pointBackgroundColor: "#00bcd4",
-          pointBorderColor: "rgba(0, 188, 212, 0.5)",
-          pointRadius: 5,
-          pointHoverRadius: 7,
-          fill: true,
-          tension: 0.4,
-        },
-        {
-          label: "2023",
-          data: meanData2023,
-          borderColor: "#9c27b0", // Purple
-          backgroundColor: "rgba(156, 39, 176, 0.1)",
-          borderWidth: 3,
-          pointBackgroundColor: "#9c27b0",
-          pointBorderColor: "rgba(156, 39, 176, 0.5)",
-          pointRadius: 5,
-          pointHoverRadius: 7,
-          fill: true,
-          tension: 0.4,
-        },
-        {
-          label: "2000",
-          data: meanData2000,
-          borderColor: "#4caf50", // Green
-          backgroundColor: "rgba(76, 175, 80, 0.1)",
-          borderWidth: 3,
-          pointBackgroundColor: "#4caf50",
-          pointBorderColor: "rgba(76, 175, 80, 0.5)",
-          pointRadius: 5,
-          pointHoverRadius: 7,
-          fill: true,
-          tension: 0.4,
-        },
-        {
-          label: "1993",
-          data: meanData1993,
-          borderColor: "#ffeb3b", // Yellow
-          backgroundColor: "rgba(255, 235, 59, 0.1)",
-          borderWidth: 3,
-          pointBackgroundColor: "#ffeb3b",
-          pointBorderColor: "rgba(255, 235, 59, 0.5)",
-          pointRadius: 5,
-          pointHoverRadius: 7,
-          fill: true,
-          tension: 0.4,
-        },
-      ],
+      buildDatasets(meanData, colors),
       "mean",
     );
 
-    // Render Max Chart (Orange vs Cyan vs Purple vs Green vs Yellow) - 2025 vs 2024 vs 2023 vs 2000 vs 1993
+    // Max graf má pro nejnovější rok oranžovou místo bílé
     renderChart(
       "maxTempChart",
       monthNames,
-      [
-        {
-          label: "2025",
-          data: maxData2025,
-          borderColor: "#ff9e42", // Orange
-          backgroundColor: "rgba(255, 158, 66, 0.2)",
-          borderWidth: 3,
-          pointBackgroundColor: "#ff9e42",
-          pointBorderColor: "rgba(255, 158, 66, 0.5)",
-          pointRadius: 5,
-          pointHoverRadius: 7,
-          fill: true,
-          tension: 0.4,
-        },
-        {
-          label: "2024",
-          data: maxData2024,
-          borderColor: "#00bcd4", // Cyan
-          backgroundColor: "rgba(0, 188, 212, 0.1)",
-          borderWidth: 3,
-          pointBackgroundColor: "#00bcd4",
-          pointBorderColor: "rgba(0, 188, 212, 0.5)",
-          pointRadius: 5,
-          pointHoverRadius: 7,
-          fill: true,
-          tension: 0.4,
-        },
-        {
-          label: "2023",
-          data: maxData2023,
-          borderColor: "#9c27b0", // Purple
-          backgroundColor: "rgba(156, 39, 176, 0.1)",
-          borderWidth: 3,
-          pointBackgroundColor: "#9c27b0",
-          pointBorderColor: "rgba(156, 39, 176, 0.5)",
-          pointRadius: 5,
-          pointHoverRadius: 7,
-          fill: true,
-          tension: 0.4,
-        },
-        {
-          label: "2000",
-          data: maxData2000,
-          borderColor: "#4caf50", // Green
-          backgroundColor: "rgba(76, 175, 80, 0.1)",
-          borderWidth: 3,
-          pointBackgroundColor: "#4caf50",
-          pointBorderColor: "rgba(76, 175, 80, 0.5)",
-          pointRadius: 5,
-          pointHoverRadius: 7,
-          fill: true,
-          tension: 0.4,
-        },
-        {
-          label: "1993",
-          data: maxData1993,
-          borderColor: "#ffeb3b", // Yellow
-          backgroundColor: "rgba(255, 235, 59, 0.1)",
-          borderWidth: 3,
-          pointBackgroundColor: "#ffeb3b",
-          pointBorderColor: "rgba(255, 235, 59, 0.5)",
-          pointRadius: 5,
-          pointHoverRadius: 7,
-          fill: true,
-          tension: 0.4,
-        },
-      ],
+      buildDatasets(maxData, [[255, 158, 66], ...colors.slice(1)]),
       "max",
     );
   }
