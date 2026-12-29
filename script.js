@@ -384,15 +384,22 @@ document.addEventListener("DOMContentLoaded", () => {
     51: { icon: "bi-cloud-drizzle", desc: "Slabé mrholení" },
     53: { icon: "bi-cloud-drizzle", desc: "Mrholení" },
     55: { icon: "bi-cloud-drizzle-fill", desc: "Silné mrholení" },
+    56: { icon: "bi-cloud-sleet", desc: "Mrznoucí mrholení" },
+    57: { icon: "bi-cloud-sleet-fill", desc: "Silné mrznoucí mrholení" },
     61: { icon: "bi-cloud-rain", desc: "Slabý déšť" },
     63: { icon: "bi-cloud-rain-fill", desc: "Déšť" },
     65: { icon: "bi-cloud-rain-heavy-fill", desc: "Silný déšť" },
+    66: { icon: "bi-cloud-sleet", desc: "Mrznoucí déšť" },
+    67: { icon: "bi-cloud-sleet-fill", desc: "Silný mrznoucí déšť" },
     71: { icon: "bi-cloud-snow", desc: "Slabé sněžení" },
     73: { icon: "bi-cloud-snow", desc: "Sněžení" },
     75: { icon: "bi-cloud-snow-fill", desc: "Silné sněžení" },
+    77: { icon: "bi-snow", desc: "Sněhová zrna" },
     80: { icon: "bi-cloud-rain", desc: "Přeháňky" },
     81: { icon: "bi-cloud-rain-fill", desc: "Silné přeháňky" },
     82: { icon: "bi-cloud-rain-heavy-fill", desc: "Průtrž mračen" },
+    85: { icon: "bi-cloud-snow", desc: "Sněhové přeháňky" },
+    86: { icon: "bi-cloud-snow-fill", desc: "Silné sněhové přeháňky" },
     95: { icon: "bi-cloud-lightning", desc: "Bouřka" },
     96: { icon: "bi-cloud-lightning-rain", desc: "Bouřka s kroupami" },
     99: {
@@ -400,6 +407,16 @@ document.addEventListener("DOMContentLoaded", () => {
       desc: "Silná bouřka s kroupami",
     },
   };
+
+  // Počet minulých dnů na stránce statistik (zároveň index dneška v datech)
+  const STATS_PAST_DAYS = 30;
+
+  /** Datum ve formátu YYYY-MM-DD v místním čase */
+  function toLocalDateString(date) {
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const day = String(date.getDate()).padStart(2, "0");
+    return `${date.getFullYear()}-${month}-${day}`;
+  }
 
   // Background Image Mapping
   const weatherBackgrounds = {
@@ -412,9 +429,13 @@ document.addEventListener("DOMContentLoaded", () => {
     51: "images/rain.jpg",
     53: "images/rain.jpg",
     55: "images/rain.jpg",
+    56: "images/rain.jpg",
+    57: "images/rain.jpg",
     61: "images/rain.jpg",
     63: "images/rain.jpg",
     65: "images/rain.jpg",
+    66: "images/rain.jpg",
+    67: "images/rain.jpg",
     71: "images/snow.jpg",
     73: "images/snow.jpg",
     75: "images/snow.jpg",
@@ -3385,10 +3406,10 @@ document.addEventListener("DOMContentLoaded", () => {
    * @param {Object} daily - Denní data počasí
    */
   function updateStatsDailySummary(daily) {
-    const min = daily.temperature_2m_min[0];
-    const max = daily.temperature_2m_max[0];
-    const rain = daily.precipitation_sum[0];
-    const uv = daily.uv_index_max[0];
+    const min = daily.temperature_2m_min[STATS_PAST_DAYS];
+    const max = daily.temperature_2m_max[STATS_PAST_DAYS];
+    const rain = daily.precipitation_sum[STATS_PAST_DAYS];
+    const uv = daily.uv_index_max[STATS_PAST_DAYS];
 
     const tempMinEl = document.getElementById("stats-temp-min");
     const tempMaxEl = document.getElementById("stats-temp-max");
@@ -3420,13 +3441,13 @@ document.addEventListener("DOMContentLoaded", () => {
     const existingChart = Chart.getChart(ctx);
     if (existingChart) existingChart.destroy();
 
-    const daysCount = Math.min(7, daily.time.length);
+    const end = Math.min(STATS_PAST_DAYS + 7, daily.time.length);
     const labels = [];
     const maxTemps = [];
     const minTemps = [];
     const rains = [];
 
-    for (let i = 0; i < daysCount; i++) {
+    for (let i = STATS_PAST_DAYS; i < end; i++) {
       const d = new Date(daily.time[i]);
       labels.push(
         d.toLocaleDateString("cs-CZ", { weekday: "short", day: "numeric" }),
@@ -3513,23 +3534,14 @@ document.addEventListener("DOMContentLoaded", () => {
     const existingChart = Chart.getChart(ctx);
     if (existingChart) existingChart.destroy();
 
-    const len = daily.time.length;
-    if (!len) return;
+    // Období končí dneškem, předpověď se do průměrů nepočítá
+    const past = daily.temperature_2m_max.slice(0, STATS_PAST_DAYS + 1);
+    if (!past.length) return;
 
-    const last7Count = Math.min(7, len);
-    const last30Count = Math.min(30, len);
-
-    let sum7 = 0;
-    for (let i = 0; i < last7Count; i++) {
-      sum7 += daily.temperature_2m_max[i];
-    }
-    const avg7 = sum7 / last7Count;
-
-    let sum30 = 0;
-    for (let i = 0; i < last30Count; i++) {
-      sum30 += daily.temperature_2m_max[i];
-    }
-    const avg30 = sum30 / last30Count;
+    const average = (values) =>
+      values.reduce((sum, value) => sum + value, 0) / values.length;
+    const avg7 = average(past.slice(-7));
+    const avg30 = average(past.slice(-30));
 
     statsNormalChartInstance = new Chart(ctx, {
       type: "bar",
@@ -3589,14 +3601,14 @@ document.addEventListener("DOMContentLoaded", () => {
     const len = daily.time.length;
     if (!len) return;
 
-    const take = Math.min(30, len);
-    const start = len - take;
+    const end = Math.min(STATS_PAST_DAYS + 1, len);
+    const start = Math.max(0, end - 30);
 
     const labels = [];
     const meanTemps = [];
     const rains = [];
 
-    for (let i = start; i < len; i++) {
+    for (let i = start; i < end; i++) {
       const d = new Date(daily.time[i]);
       labels.push(
         d.toLocaleDateString("cs-CZ", { day: "numeric", month: "numeric" }),
@@ -3715,7 +3727,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     syncAmbientWeather(lat, lon);
 
-    const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&daily=temperature_2m_min,temperature_2m_max,precipitation_sum,uv_index_max&timezone=auto&past_days=30&forecast_days=7`;
+    const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&daily=temperature_2m_min,temperature_2m_max,precipitation_sum,uv_index_max&timezone=auto&past_days=${STATS_PAST_DAYS}&forecast_days=7`;
 
     fetch(url)
       .then((res) => {
@@ -4066,7 +4078,7 @@ document.addEventListener("DOMContentLoaded", () => {
         today.getMonth(),
         today.getDate(),
       );
-      historyDateInput.value = lastYear.toISOString().split("T")[0];
+      historyDateInput.value = toLocalDateString(lastYear);
     }
 
     historyDateInput.addEventListener("change", () => {
@@ -4097,7 +4109,7 @@ document.addEventListener("DOMContentLoaded", () => {
         today.getMonth(),
         today.getDate(),
       );
-      historyDateInput.value = lastYear.toISOString().split("T")[0];
+      historyDateInput.value = toLocalDateString(lastYear);
     }
     
     if (historyDateInput) {
