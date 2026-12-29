@@ -1421,6 +1421,8 @@ document.addEventListener("DOMContentLoaded", () => {
                   // Set input value
                   const inputId = document.getElementById("advanced-content") ? "advanced-search-input" :
                                   document.getElementById("stats-content") ? "stats-search-input" :
+                                  document.getElementById("time-machine-content") ? "time-machine-search-input" :
+                                  document.getElementById("astro-content") ? "astro-search-input" :
                                   document.getElementById("temperatureChart") ? "history-search-input" :
                                   "search-input";
                   const input = document.getElementById(inputId);
@@ -1435,6 +1437,10 @@ document.addEventListener("DOMContentLoaded", () => {
                        initAdvancedWeatherData(searchData.lat, searchData.lon, searchData.name);
                   } else if (document.getElementById("stats-content")) {
                        initStatsData(searchData.lat, searchData.lon, searchData.name);
+                  } else if (document.getElementById("time-machine-content")) {
+                       initTimeMachineData(searchData.lat, searchData.lon, searchData.name);
+                  } else if (document.getElementById("astro-content")) {
+                       initAstroData(searchData.lat, searchData.lon, searchData.name);
                   } else if (document.getElementById("temperatureChart")) {
                        fetchHistoricalData(searchData.lat, searchData.lon, searchData.name);
                   } else {
@@ -3798,9 +3804,13 @@ document.addEventListener("DOMContentLoaded", () => {
           const searchData = { name: name, lat: lat, lon: lon };
           localStorage.setItem("lastSearchData", JSON.stringify(searchData));
           saveLocation("search-result");
-          
+
           // Update UI state properly
           renderLocationButtons();
+
+          // Store for "Add Location" feature
+          lastSearchedLocation = searchData;
+          enableAddButton(isHistory);
 
           // Update input
           if (inputElement) {
@@ -3999,6 +4009,7 @@ document.addEventListener("DOMContentLoaded", () => {
   setupAddLocationButton("add-loc-hist");
   setupAddLocationButton("add-loc-stats");
   setupAddLocationButton("add-loc-advanced");
+  setupAddLocationButton("add-loc-time");
 
   // --- Time Machine Logic ---
   let timeMachineChartInstance = null;
