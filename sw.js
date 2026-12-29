@@ -1,17 +1,20 @@
-const CACHE_NAME = "weather-app-v4";
+const CACHE_NAME = "weather-app-v5";
 const ASSETS_TO_CACHE = [
-  "/",
-  "/index.html",
-  "/teploty.html",
-  "/dalsi-data.html",
-  "/statistiky.html",
-  "/style.css",
-  "/script.js",
-  "/fav/site.webmanifest",
-  "/fav/favicon-96x96.png",
-  "/fav/favicon.svg",
-  "/fav/favicon.ico",
-  "/fav/apple-touch-icon.png",
+  "./",
+  "index.html",
+  "astro.html",
+  "stroj-casu.html",
+  "teploty.html",
+  "dalsi-data.html",
+  "statistiky.html",
+  "style.css",
+  "script.js",
+  "images/logo.webp",
+  "fav/site.webmanifest",
+  "fav/favicon-96x96.png",
+  "fav/favicon.svg",
+  "fav/favicon.ico",
+  "fav/apple-touch-icon.png",
   // External resources (fonts, icons, scripts)
   "https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css",
   "https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css",
@@ -19,12 +22,12 @@ const ASSETS_TO_CACHE = [
   "https://cdn.jsdelivr.net/npm/chart.js",
   "https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js",
   // Local Images (add strictly necessary ones for offline fallback)
-  "/images/sunny.jpg",
-  "/images/partly_cloudy.jpg",
-  "/images/cloudy.jpg",
-  "/images/rain.jpg",
-  "/images/snow.jpg",
-  "/images/hail.jpg"
+  "images/sunny.jpg",
+  "images/partly_cloudy.jpg",
+  "images/cloudy.jpg",
+  "images/rain.jpg",
+  "images/snow.jpg",
+  "images/hail.jpg"
 ];
 
 // Install Service Worker
