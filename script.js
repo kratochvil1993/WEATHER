@@ -16,29 +16,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Inject blobs into .glass containers
-  document.querySelectorAll('.glass').forEach(glass => {
-    if (!glass.querySelector('.glass-blob')) {
-      const blob = document.createElement('div');
-      blob.className = 'glass-blob';
-      // Randomize animation delay to make them "random"
-      blob.style.animationDelay = `${Math.random() * -20}s`;
-      blob.style.animationDuration = `${15 + Math.random() * 10}s`;
-      glass.appendChild(blob);
-
-      // Mouse Interaction for Blobs (Hover Only)
-      glass.addEventListener('mouseenter', () => {
-        blob.style.setProperty('--hover-s', '1.5');
-        blob.style.opacity = '0.5';
-      });
-
-      glass.addEventListener('mouseleave', () => {
-        blob.style.setProperty('--hover-s', '1');
-        blob.style.opacity = '0.25';
-      });
-    }
-  });
-
   // Sidebar Magic Indicator
   const sideNav = document.querySelector('.side-panel .nav');
   if (sideNav) {
@@ -140,7 +117,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const contentElement = document.getElementById("weather-data");
   const errorElement = document.getElementById("error-message");
 
-  const forecastTabs = document.getElementById("forecast-tabs");
   const forecastContent = document.getElementById("forecast-content");
 
   const hourlyTabs = document.getElementById("hourly-tabs");
@@ -560,9 +536,7 @@ document.addEventListener("DOMContentLoaded", () => {
         hover: "rgba(76, 161, 175, 0.2)",
         active: "rgba(76, 161, 175, 0.3)",
         accent: "#a8e6cf", // Ice Mint
-        glow: "rgba(168, 230, 207, 0.6)",
-        blob1: "#a8e6cf",
-        blob2: "#2c3e50"
+        glow: "rgba(168, 230, 207, 0.6)"
       };
     } else if (temperature < 10) {
       // Chladno: Standardní modrá (Default)
@@ -573,9 +547,7 @@ document.addEventListener("DOMContentLoaded", () => {
         hover: "rgba(255, 255, 255, 0.2)",
         active: "rgba(255, 255, 255, 0.3)",
         accent: "#ffffff",
-        glow: "rgba(255, 255, 255, 0.2)",
-        blob1: "#00d2ff",
-        blob2: "#2a5298"
+        glow: "rgba(255, 255, 255, 0.2)"
       };
     } else if (temperature < 20) {
         // Jaro: Svěží zelená
@@ -586,9 +558,7 @@ document.addEventListener("DOMContentLoaded", () => {
           hover: "rgba(113, 178, 128, 0.2)",
           active: "rgba(113, 178, 128, 0.3)",
           accent: "#d4fc79", // Light Lime
-          glow: "rgba(212, 252, 121, 0.5)",
-          blob1: "#d4fc79",
-          blob2: "#134E5E"
+          glow: "rgba(212, 252, 121, 0.5)"
         };
     } else if (temperature < 30) {
       // Teplo: Slunečná oranžová
@@ -599,9 +569,7 @@ document.addEventListener("DOMContentLoaded", () => {
         hover: "rgba(242, 201, 76, 0.2)",
         active: "rgba(242, 201, 76, 0.3)",
         accent: "#ffe259", // Sun Yellow
-        glow: "rgba(255, 226, 89, 0.6)",
-        blob1: "#ffe259",
-        blob2: "#F2994A"
+        glow: "rgba(255, 226, 89, 0.6)"
       };
     } else {
       // Horko: Sytá červená
@@ -612,9 +580,7 @@ document.addEventListener("DOMContentLoaded", () => {
         hover: "rgba(255, 75, 43, 0.2)",
         active: "rgba(255, 75, 43, 0.3)",
         accent: "#ff9966", // Hot Orange
-        glow: "rgba(255, 153, 102, 0.7)",
-        blob1: "#ff9966",
-        blob2: "#FF416C"
+        glow: "rgba(255, 153, 102, 0.7)"
       };
     }
 
@@ -626,8 +592,6 @@ document.addEventListener("DOMContentLoaded", () => {
     root.style.setProperty('--active-bg', theme.active);
     root.style.setProperty('--glass-accent', theme.accent);
     root.style.setProperty('--glow-color', theme.glow);
-    root.style.setProperty('--blob-color-1', theme.blob1);
-    root.style.setProperty('--blob-color-2', theme.blob2);
   }
 
   /**
@@ -660,65 +624,30 @@ document.addEventListener("DOMContentLoaded", () => {
    * @param {Object} daily - Denní data počasí z API
    */
   function updateForecast(daily) {
-    forecastTabs.innerHTML = "";
-    forecastContent.innerHTML = "";
-
     const days = ["Ne", "Po", "Út", "St", "Čt", "Pá", "So"];
 
-    daily.time.forEach((time, index) => {
+    const rows = daily.time.map((time, index) => {
       const date = new Date(time);
-      const dayName = days[date.getDay()];
+      const dayName = index === 0 ? "Dnes" : days[date.getDay()];
       const dayDate = date.toLocaleDateString("cs-CZ", {
         day: "numeric",
         month: "numeric",
       });
-
-      const isActive = index === 0 ? "active" : "";
-      const isShowActive = index === 0 ? "show active" : "";
-
-      // Create Tab
-      const tabId = `day-${index}`;
-      const tabItem = document.createElement("li");
-      tabItem.className = "nav-item";
-      tabItem.innerHTML = `
-                <button class="nav-link ${isActive} d-flex flex-column align-items-center" id="${tabId}-tab" data-bs-toggle="pill" data-bs-target="#${tabId}" type="button" role="tab" aria-controls="${tabId}" aria-selected="${index === 0}">
-                    <span class="fw-bold">${dayName}</span>
-                    <span class="small opacity-75">${dayDate}</span>
-                </button>
-            `;
-      forecastTabs.appendChild(tabItem);
-
-      // Create Content
-      const code = daily.weather_code[index];
-      const info = getWeatherInfo(code);
+      const info = getWeatherInfo(daily.weather_code[index]);
       const maxTemp = Math.round(daily.temperature_2m_max[index]);
       const minTemp = Math.round(daily.temperature_2m_min[index]);
 
-      const contentItem = document.createElement("div");
-      contentItem.className = `tab-pane fade ${isShowActive} h-100`;
-      contentItem.id = tabId;
-      contentItem.role = "tabpanel";
-      contentItem.setAttribute("aria-labelledby", `${tabId}-tab`);
-
-      contentItem.innerHTML = `
-                <div class="d-flex flex-column align-items-center justify-content-center h-100 py-4 animation-fade-in">
-                    <i class="bi ${info.icon} forecast-icon mb-3"></i>
-                    <h3 class="fw-light mb-3">${info.desc}</h3>
-                    <div class="d-flex align-items-center gap-4">
-                        <div class="text-center">
-                            <span class="small text-uppercase opacity-75 d-block">Max</span>
-                            <span class="forecast-temp">${maxTemp}°</span>
-                        </div>
-                        <div class="text-white-50 fs-1">/</div>
-                        <div class="text-center">
-                            <span class="small text-uppercase opacity-75 d-block">Min</span>
-                            <span class="fs-2 fw-light opacity-75">${minTemp}°</span>
-                        </div>
-                    </div>
-                </div>
-            `;
-      forecastContent.appendChild(contentItem);
+      return `
+        <li class="forecast-row">
+          <span><strong>${dayName}</strong> <span class="forecast-date">${dayDate}</span></span>
+          <i class="bi ${info.icon}" aria-hidden="true"></i>
+          <span class="forecast-desc">${info.desc}</span>
+          <span class="forecast-range"><strong>${maxTemp}°</strong> <span>${minTemp}°</span></span>
+        </li>
+      `;
     });
+
+    forecastContent.innerHTML = `<ul class="forecast-list">${rows.join("")}</ul>`;
   }
 
   /**

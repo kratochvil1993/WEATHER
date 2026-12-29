@@ -32,11 +32,11 @@
     <!-- Chart.js -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="style.css?v=17">
-    <script src="script.js?v=18"></script>
+    <link rel="stylesheet" href="style.css?v=18">
+    <script src="script.js?v=19"></script>
 </head>
 
-<body>
+<body class="bento-page">
     <div class="video-background">
         <!-- Optional: Video or Image Background -->
         <div class="overlay"></div>
@@ -96,153 +96,95 @@
     </div>
 
     <div class="container py-5 pt-2">
-        <div class="row Xw-100 justify-content-center">
-            <div class="col-lg-12">
-                <div class="glass p-4 p-md-5 text-white h-100">
-                    <h1 class="mb-4 fw-light text-center">
-                        <i class="bi bi-graph-up-arrow me-2"></i>Statistiky &amp; trendy
-                    </h1>
+        <h1 class="page-title fw-light"> <i class="bi bi-graph-up-arrow me-2"></i>Statistiky &amp; trendy </h1>
 
-                    <div class="row justify-content-center mb-4">
-                        <div class="col-lg-10 position-relative">
-                            <div class="d-flex flex-column flex-md-row align-items-center gap-2">
-                                <button class="btn btn-glass text-white text-nowrap" type="button"
-                                    id="current-location-btn">
-                                    <i class="bi bi-geo-alt-fill me-1"></i> Moje poloha
-                                </button>
-                                <div class="position-relative flex-grow-1 w-100">
-                                    <div class="input-group">
-                                        <input type="text" id="stats-search-input"
-                                            class="form-control glass-input text-white" placeholder="Zadej místo"
-                                            aria-label="Hledat místo" autocomplete="off">
-                                        <button class="btn btn-glass" type="button" id="stats-search-button">
-                                            <i class="bi bi-search"></i>
+        <div class="row justify-content-center mb-4">
+                                <div class="col-lg-7 position-relative">
+                                    <div class="d-flex flex-column flex-md-row align-items-center gap-2">
+                                        <button class="btn btn-glass text-white text-nowrap" type="button"
+                                            id="current-location-btn">
+                                            <i class="bi bi-geo-alt-fill me-1"></i> Moje poloha
                                         </button>
-                                        <button class="btn btn-glass" type="button" id="add-loc-stats" disabled
-                                            title="Přidat vyhledané místo do oblíbených">
-                                            <i class="bi bi-plus-lg"></i>
-                                        </button>
-                                    </div>
-                                    <div id="stats-suggestions-list" class="suggestions-container d-none"></div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-
-
-                    <div id="stats-content" class="fade-in">
-                        <!-- Denní souhrn -->
-                        <div class="row mb-5">
-                            <div class="col-12">
-                                <h2 class="mb-3 fw-light d-flex flex-column section-title">
-                                    <span class="d-flex align-items-center">
-                                        <i class="bi bi-clipboard-data me-2"></i>
-                                        <span>Denní souhrn</span>
-                                    </span>
-                                    <small class="d-block text-white-50 fs-6">Min/max teplota, srážky, UV index</small>
-                                </h2>
-                                <div class="row g-4">
-                                    <div class="col-md-4">
-                                        <div class="glass-light p-4 rounded text-center h-100">
-                                            <p class="mb-2 small text-uppercase opacity-75">Teplota dnes</p>
-                                            <div class="d-flex justify-content-center gap-4">
-                                                <div>
-                                                    <p class="mb-1 x-small text-uppercase opacity-75">Min</p>
-                                                    <p class="h3 fw-bold mb-0" id="stats-temp-min">--</p>
-                                                </div>
-                                                <div>
-                                                    <p class="mb-1 x-small text-uppercase opacity-75">Max</p>
-                                                    <p class="h3 fw-bold mb-0" id="stats-temp-max">--</p>
-                                                </div>
+                                        <div class="position-relative flex-grow-1 w-100">
+                                            <div class="input-group">
+                                                <input type="text" id="stats-search-input"
+                                                    class="form-control glass-input text-white" placeholder="Zadej místo"
+                                                    aria-label="Hledat místo" autocomplete="off">
+                                                <button class="btn btn-glass" type="button" id="stats-search-button">
+                                                    <i class="bi bi-search"></i>
+                                                </button>
+                                                <button class="btn btn-glass" type="button" id="add-loc-stats" disabled
+                                                    title="Přidat vyhledané místo do oblíbených">
+                                                    <i class="bi bi-plus-lg"></i>
+                                                </button>
                                             </div>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-4">
-                                        <div class="glass-light p-4 rounded text-center h-100">
-                                            <p class="mb-2 small text-uppercase opacity-75">Srážky dnes</p>
-                                            <p class="h2 fw-bold mb-1" id="stats-rain-today">--</p>
-                                            <p class="small opacity-75 mb-0">Celkový úhrn za posledních 24 hodin</p>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-4">
-                                        <div class="glass-light p-4 rounded text-center h-100">
-                                            <p class="mb-2 small text-uppercase opacity-75">Maximální UV index</p>
-                                            <p class="display-5 fw-bold mb-2" id="stats-uv-max">--</p>
-                                            <span class="badge rounded-pill px-3 py-2" id="stats-uv-level">--</span>
+                                            <div id="stats-suggestions-list" class="suggestions-container d-none"></div>
                                         </div>
                                     </div>
                                 </div>
                             </div>
-                        </div>
 
+        <div id="stats-content" class="bento fade-in">
+            <h2 class="section-heading span-12">Denní souhrn</h2>
 
-                        <!-- Týdenní předpověď -->
-                        <div class="row mb-5 stats-section">
-                            <div class="col-12">
-                                <h2 class="mb-3 fw-light d-flex align-items-center section-title">
-                                    <i class="bi bi-calendar-week me-2"></i>
-                                    <span>Týdenní předpověď</span>
-                                </h2>
-                                <p class="text-white-50 mb-3">
-                                    Přehled počasí na 7 dní dopředu – jak se budou vyvíjet teploty, srážky a UV index.
-                                </p>
-                                <div class="glass-light p-4 rounded">
-                                    <div class="chart-container" style="height: 280px;">
-                                        <canvas id="stats-weekly-chart"></canvas>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Srovnání s normálem -->
-                        <div class="row mb-5 stats-section">
-                            <div class="col-12">
-                                <h2 class="mb-3 fw-light d-flex align-items-center section-title">
-                                    <i class="bi bi-arrow-repeat me-2"></i>
-                                    <span>Srovnání s normálem</span>
-                                </h2>
-                                <p class="text-white-50 mb-3">
-                                    Jak se aktuální období liší od dlouhodobého průměru – jednoduché vizuální
-                                    srovnání pro rychlou orientaci.
-                                </p>
-                                <div class="glass-light p-4 rounded">
-                                    <div class="chart-container" style="height: 280px;">
-                                        <canvas id="stats-normal-chart"></canvas>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Historický trend -->
-                        <div class="row mb-3 stats-section">
-                            <div class="col-12">
-                                <h2 class="mb-3 fw-light d-flex align-items-center section-title">
-                                    <i class="bi bi-graph-down me-2"></i>
-                                    <span>Historický trend</span>
-                                </h2>
-                                <p class="text-white-50 mb-3">
-                                    Graf posledních 30 dnů – vývoj teplot a srážek v čase.
-                                </p>
-                                <div class="glass-light p-4 rounded">
-                                    <div class="chart-container" style="height: 280px;">
-                                        <canvas id="stats-history-chart"></canvas>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div id="stats-loading" class="text-center d-none mt-4">
-                            <div class="spinner-border text-light" role="status">
-                                <span class="visually-hidden">Načítání statistik...</span>
-                            </div>
-                        </div>
-                        <div id="stats-error" class="alert alert-danger d-none mt-3" role="alert">
-                            Nepodařilo se načíst statistiky pro zvolené místo.
-                        </div>
+            <section class="tile span-lg-4 text-center">
+                <p class="mb-2 small text-uppercase opacity-75">Teplota dnes</p>
+                <div class="d-flex justify-content-center gap-4">
+                    <div>
+                        <p class="mb-1 x-small text-uppercase opacity-75">Min</p>
+                        <p class="h3 fw-bold mb-0" id="stats-temp-min">--</p>
+                    </div>
+                    <div>
+                        <p class="mb-1 x-small text-uppercase opacity-75">Max</p>
+                        <p class="h3 fw-bold mb-0" id="stats-temp-max">--</p>
                     </div>
                 </div>
-            </div>
+            </section>
+
+            <section class="tile span-lg-4 text-center">
+                <p class="mb-2 small text-uppercase opacity-75">Srážky dnes</p>
+                <p class="h2 fw-bold mb-1" id="stats-rain-today">--</p>
+                <p class="small opacity-75 mb-0">Celkový úhrn za posledních 24 hodin</p>
+            </section>
+
+            <section class="tile span-lg-4 text-center">
+                <p class="mb-2 small text-uppercase opacity-75">Maximální UV index</p>
+                <p class="display-5 fw-bold mb-2" id="stats-uv-max">--</p>
+                <span class="badge rounded-pill px-3 py-2" id="stats-uv-level">--</span>
+            </section>
+
+            <section class="tile span-12">
+                <h2 class="tile-title">Týdenní předpověď</h2>
+                <p class="text-white-50 small">Přehled počasí na 7 dní dopředu – jak se budou vyvíjet teploty, srážky a UV index.</p>
+                <div class="chart-container" style="height: 280px;">
+                                                        <canvas id="stats-weekly-chart"></canvas>
+                                                    </div>
+            </section>
+
+            <section class="tile span-lg-6">
+                <h2 class="tile-title">Srovnání s normálem</h2>
+                <p class="text-white-50 small">Jak se aktuální období liší od dlouhodobého průměru – jednoduché vizuální srovnání pro rychlou orientaci.</p>
+                <div class="chart-container" style="height: 280px;">
+                                                        <canvas id="stats-normal-chart"></canvas>
+                                                    </div>
+            </section>
+
+            <section class="tile span-lg-6">
+                <h2 class="tile-title">Historický trend</h2>
+                <p class="text-white-50 small">Graf posledních 30 dnů – vývoj teplot a srážek v čase.</p>
+                <div class="chart-container" style="height: 280px;">
+                                                        <canvas id="stats-history-chart"></canvas>
+                                                    </div>
+            </section>
+
+            <div id="stats-loading" class="text-center d-none mt-4">
+                                        <div class="spinner-border text-light" role="status">
+                                            <span class="visually-hidden">Načítání statistik...</span>
+                                        </div>
+                                    </div>
+            <div id="stats-error" class="alert alert-danger d-none mt-3" role="alert">
+                                        Nepodařilo se načíst statistiky pro zvolené místo.
+                                    </div>
         </div>
     </div>
 

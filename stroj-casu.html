@@ -28,13 +28,13 @@
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="style.css?v=17">
+    <link rel="stylesheet" href="style.css?v=18">
     <!-- Chart.js -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <script src="script.js?v=18" defer></script>
+    <script src="script.js?v=19" defer></script>
 </head>
 
-<body>
+<body class="bento-page">
     <div class="video-background">
         <div class="overlay"></div>
     </div>
@@ -92,95 +92,83 @@
         </div>
     </div>
 
-    <div class="container  py-5 pt-2">
-        <!-- Search Section -->
-        <div class="row w-100 justify-content-center mb-4">
-            <div class="col-lg-7 position-relative">
-                <div class="d-flex flex-column flex-md-row align-items-center gap-2">
-                    <button class="btn btn-glass text-white text-nowrap" type="button" id="current-location-btn">
-                        <i class="bi bi-geo-alt-fill me-1"></i> Moje poloha
-                    </button>
-                    <div class="position-relative flex-grow-1 w-100">
-                        <div class="input-group">
-                            <input type="text" id="time-machine-search-input"
-                                class="form-control glass-input text-white" placeholder="Zadej místo"
-                                aria-label="Hledat město" autocomplete="off">
-                            <button class="btn btn-glass" type="button" id="time-machine-search-button">
-                                <i class="bi bi-search"></i>
+    <div class="container py-5 pt-2">
+        <h1 class="page-title fw-light">⏳ Stroj Času</h1>
+
+        <div class="row justify-content-center mb-4">
+                    <div class="col-lg-7 position-relative">
+                        <div class="d-flex flex-column flex-md-row align-items-center gap-2">
+                            <button class="btn btn-glass text-white text-nowrap" type="button" id="current-location-btn">
+                                <i class="bi bi-geo-alt-fill me-1"></i> Moje poloha
                             </button>
-                            <button class="btn btn-glass" type="button" id="add-loc-time" disabled
-                                title="Přidat vyhledané místo do oblíbených">
-                                <i class="bi bi-plus-lg"></i>
-                            </button>
-                        </div>
-                        <div id="time-machine-suggestions-list" class="suggestions-container d-none"></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="row Xw-100 justify-content-center" id="time-machine-content">
-            <div class="col-lg-12">
-                <div class="glass p-4 p-md-5 text-white h-100">
-                    <h1 class="mb-4 fw-light text-center">⏳ Stroj Času</h1>
-
-                    <!-- Controls -->
-                    <div class="row g-3 mb-5 align-items-end justify-content-center">
-                        <div class="col-md-5">
-                            <label for="history-date" class="form-label text-white-50">Vyberte datum v
-                                minulosti:</label>
-                            <input type="date" id="history-date" class="form-control glass-input text-white">
-                        </div>
-                        <div class="col-md-7">
-                            <label class="form-label text-white-50 d-block">Rychlé volby:</label>
-                            <div class="d-flex gap-2 flex-wrap">
-                                <button class="btn btn-sm btn-glass text-white" onclick="setHistoryDate(-1)">-1
-                                    Rok</button>
-                                <button class="btn btn-sm btn-glass text-white" onclick="setHistoryDate(-5)">-5
-                                    Let</button>
-                                <button class="btn btn-sm btn-glass text-white" onclick="setHistoryDate(-10)">-10
-                                    Let</button>
-                                <button class="btn btn-sm btn-glass text-white" onclick="setHistoryDate(-20)">-20
-                                    Let</button>
-                                <button class="btn btn-sm btn-glass text-white" onclick="setHistoryDate(-50)">-50
-                                    Let</button>
+                            <div class="position-relative flex-grow-1 w-100">
+                                <div class="input-group">
+                                    <input type="text" id="time-machine-search-input"
+                                        class="form-control glass-input text-white" placeholder="Zadej místo"
+                                        aria-label="Hledat město" autocomplete="off">
+                                    <button class="btn btn-glass" type="button" id="time-machine-search-button">
+                                        <i class="bi bi-search"></i>
+                                    </button>
+                                    <button class="btn btn-glass" type="button" id="add-loc-time" disabled
+                                        title="Přidat vyhledané místo do oblíbených">
+                                        <i class="bi bi-plus-lg"></i>
+                                    </button>
+                                </div>
+                                <div id="time-machine-suggestions-list" class="suggestions-container d-none"></div>
                             </div>
-                        </div>
-                    </div>
-
-                    <!-- Comparison Summary -->
-                    <div class="row g-3 mb-4 text-center">
-                        <div class="col-6">
-                            <div class="p-3 border border-white border-opacity-25 rounded-3 bg-white bg-opacity-10">
-                                <h3 class="fw-bold mb-0 text-white" id="current-temp-display">--°C</h3>
-                                <small class="text-uppercase text-white-50">Dnes</small>
-                            </div>
-                        </div>
-                        <div class="col-6">
-                            <div class="p-3 border border-white border-opacity-25 rounded-3 bg-white bg-opacity-10">
-                                <h3 class="fw-bold mb-0 text-info" id="historical-temp-display">--°C</h3>
-                                <small class="text-uppercase text-info opacity-75"
-                                    id="historical-date-display">Minulost</small>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div id="difference-display" class="text-center mb-4 fs-5 fw-light">
-                        <!-- Text injected via JS -->
-                    </div>
-
-                    <!-- Chart -->
-                    <div style="height: 400px;">
-                        <canvas id="timeMachineChart"></canvas>
-                    </div>
-
-                    <div id="time-machine-loading" class="d-none text-center mt-3">
-                        <div class="spinner-border text-light" role="status">
-                            <span class="visually-hidden">Načítání historie...</span>
                         </div>
                     </div>
                 </div>
-            </div>
+
+        <div id="time-machine-content" class="bento">
+            <section class="tile span-12">
+                <div class="row g-3 align-items-end justify-content-center">
+                                        <div class="col-md-5">
+                                            <label for="history-date" class="form-label text-white-50">Vyberte datum v
+                                                minulosti:</label>
+                                            <input type="date" id="history-date" class="form-control glass-input text-white">
+                                        </div>
+                                        <div class="col-md-7">
+                                            <label class="form-label text-white-50 d-block">Rychlé volby:</label>
+                                            <div class="d-flex gap-2 flex-wrap">
+                                                <button class="btn btn-sm btn-glass text-white" onclick="setHistoryDate(-1)">-1
+                                                    Rok</button>
+                                                <button class="btn btn-sm btn-glass text-white" onclick="setHistoryDate(-5)">-5
+                                                    Let</button>
+                                                <button class="btn btn-sm btn-glass text-white" onclick="setHistoryDate(-10)">-10
+                                                    Let</button>
+                                                <button class="btn btn-sm btn-glass text-white" onclick="setHistoryDate(-20)">-20
+                                                    Let</button>
+                                                <button class="btn btn-sm btn-glass text-white" onclick="setHistoryDate(-50)">-50
+                                                    Let</button>
+                                            </div>
+                                        </div>
+                                    </div>
+            </section>
+
+            <section class="tile span-6 text-center">
+                <h2 class="tile-label">Dnes</h2>
+                <p class="big-value" id="current-temp-display">--°C</p>
+            </section>
+
+            <section class="tile span-6 text-center">
+                <h2 class="tile-label text-info" id="historical-date-display">Minulost</h2>
+                <p class="big-value text-info" id="historical-temp-display">--°C</p>
+            </section>
+
+            <div id="difference-display" class="span-12 text-center fs-5 fw-light"></div>
+
+            <section class="tile span-12">
+                <div style="height: 400px;">
+                    <canvas id="timeMachineChart"></canvas>
+                </div>
+            </section>
+
+            <div id="time-machine-loading" class="d-none text-center mt-3">
+                                    <div class="spinner-border text-light" role="status">
+                                        <span class="visually-hidden">Načítání historie...</span>
+                                    </div>
+                                </div>
         </div>
     </div>
 

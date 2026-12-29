@@ -30,7 +30,7 @@
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
         integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="style.css?v=17">
+    <link rel="stylesheet" href="style.css?v=18">
     <!-- Astro Specific overrides -->
     <style>
         :root {
@@ -87,10 +87,10 @@
             }
         }
     </style>
-    <script src="script.js?v=18" defer></script>
+    <script src="script.js?v=19" defer></script>
 </head>
 
-<body class="astro-mode">
+<body class="bento-page astro-mode">
     <div class="video-background">
         <div class="overlay"></div>
     </div>
@@ -146,133 +146,119 @@
         </div>
     </div>
 
-    <div class="container d-flex flex-column align-items-center justify-content-center min-vh-100 py-5 pt-2">
-
-        <!-- Search -->
-        <div class="row w-100 justify-content-center mb-4">
-            <div class="col-lg-7 position-relative">
-                <div class="d-flex flex-column flex-md-row align-items-center gap-2">
-                    <button class="btn btn-glass text-white text-nowrap" type="button" id="current-location-btn">
-                        <i class="bi bi-geo-alt-fill me-1"></i> Moje poloha
-                    </button>
-                    <div class="position-relative flex-grow-1 w-100">
-                        <div class="input-group">
-                            <input type="text" id="astro-search-input" class="form-control glass-input text-white"
-                                placeholder="Zadej místo" aria-label="Hledat místo" autocomplete="off">
-                            <button class="btn btn-glass" type="button" id="astro-search-button">
-                                <i class="bi bi-search"></i>
+    <div class="container py-5 pt-2">
+        <div class="row justify-content-center mb-4">
+                    <div class="col-lg-7 position-relative">
+                        <div class="d-flex flex-column flex-md-row align-items-center gap-2">
+                            <button class="btn btn-glass text-white text-nowrap" type="button" id="current-location-btn">
+                                <i class="bi bi-geo-alt-fill me-1"></i> Moje poloha
                             </button>
-                            <button class="btn btn-glass" type="button" id="add-loc-astro" disabled
-                                title="Přidat vyhledané místo do oblíbených">
-                                <i class="bi bi-plus-lg"></i>
-                            </button>
-                        </div>
-                        <div id="astro-suggestions-list" class="suggestions-container d-none"></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div id="astro-content" class="fade-in w-100">
-            <div class="row Xw-100 justify-content-center g-4">
-
-                <!-- Main Star Visibility Card -->
-                <div class="col-lg-8">
-                    <div class="glass p-4 p-md-5 text-white text-center h-100 position-relative overflow-hidden">
-                        <div class="position-absolute top-0 start-0 w-100 h-100"
-                            style="background: radial-gradient(circle at 50% 0%, rgba(100,200,255,0.1), transparent 70%); pointer-events: none;">
-                        </div>
-
-                        <h1 class="mb-2 fw-light display-5"><i class="bi bi-stars me-2 text-warning"></i>Pozorování
-                            hvězd</h1>
-                        <p class="text-white-50 mb-5">Podmínky pro dnešní noc</p>
-
-                        <div class="row align-items-center">
-                            <div class="col-md-6 mb-4 mb-md-0">
-                                <div class="star-score display-1" id="star-score">--%</div>
-                                <p class="fs-4 mt-2" id="star-verdict">Načítání...</p>
-                            </div>
-                            <div class="col-md-6">
-                                <ul class="list-unstyled text-start mx-auto" style="max-width: 300px;">
-                                    <li
-                                        class="d-flex justify-content-between mb-3 border-bottom border-white border-opacity-10 pb-2">
-                                        <span><i class="bi bi-cloud me-2"></i>Oblačnost</span>
-                                        <span class="fw-bold" id="astro-cloud">--%</span>
-                                    </li>
-                                    <li
-                                        class="d-flex justify-content-between mb-3 border-bottom border-white border-opacity-10 pb-2">
-                                        <span><i class="bi bi-moon-stars me-2"></i>Měsíc</span>
-                                        <span class="fw-bold" id="astro-moon">--%</span>
-                                    </li>
-                                    <li class="d-flex justify-content-between mb-3">
-                                        <span><i class="bi bi-eye me-2"></i>Viditelnost</span>
-                                        <span class="fw-bold" id="astro-visibility">-- km</span>
-                                    </li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Aurora Borealis -->
-                <div class="col-lg-4">
-                    <div class="glass p-4 text-white h-100 text-center d-flex flex-column justify-content-center"
-                        style="background: linear-gradient(to bottom, rgba(0,255,100,0.1), rgba(0,0,0,0.3)); border: 1px solid rgba(0,255,100,0.3);">
-                        <h3 class="mb-4 fw-light"><i class="bi bi-rainbow me-2"></i>Polární záře</h3>
-                        <div class="mb-3">
-                            <span class="display-3 fw-bold" id="astro-kp">--</span>
-                            <span class="d-block text-white-50 small">KP Index</span>
-                        </div>
-                        <div class="progress mb-3" style="height: 10px; background: rgba(255,255,255,0.1);">
-                            <div id="kp-bar" class="progress-bar bg-success" role="progressbar" style="width: 0%"></div>
-                        </div>
-                        <p id="astro-aurora-text" class="mb-0 small opacity-75">
-                            Šance na viditelnost je momentálně nízká.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- ISS Radar / Map -->
-                <div class="col-lg-12">
-                    <div class="glass p-4 p-md-5 text-white">
-                        <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap">
-                            <h2 class="fw-light mb-0"><i class="bi bi-rocket-takeoff me-2"></i>Mezinárodní vesmírná
-                                stanice (ISS)</h2>
-                            <span class="badge bg-danger rounded-pill pulse-animation" id="iss-live-badge">LIVE
-                                🔴</span>
-                        </div>
-
-                        <div class="row g-4">
-                            <div class="col-md-8">
-                                <div id="iss-map" class="rounded overflow-hidden" style="height: 400px; z-index: 1;">
+                            <div class="position-relative flex-grow-1 w-100">
+                                <div class="input-group">
+                                    <input type="text" id="astro-search-input" class="form-control glass-input text-white"
+                                        placeholder="Zadej místo" aria-label="Hledat místo" autocomplete="off">
+                                    <button class="btn btn-glass" type="button" id="astro-search-button">
+                                        <i class="bi bi-search"></i>
+                                    </button>
+                                    <button class="btn btn-glass" type="button" id="add-loc-astro" disabled
+                                        title="Přidat vyhledané místo do oblíbených">
+                                        <i class="bi bi-plus-lg"></i>
+                                    </button>
                                 </div>
-                            </div>
-                            <div class="col-md-4">
-                                <div
-                                    class="h-100 d-flex flex-column justify-content-center p-3 rounded bg-black bg-opacity-25">
-                                    <h4 class="mb-3">Aktuální poloha</h4>
-                                    <div class="mb-4">
-                                        <label class="small text-white-50">Zeměpisná šířka</label>
-                                        <div class="font-monospace fs-5" id="iss-lat">--.----</div>
-                                    </div>
-                                    <div class="mb-4">
-                                        <label class="small text-white-50">Zeměpisná délka</label>
-                                        <div class="font-monospace fs-5" id="iss-lon">--.----</div>
-                                    </div>
-                                    <div class="mb-4">
-                                        <label class="small text-white-50">Rychlost</label>
-                                        <div class="font-monospace fs-5">27 600 km/h</div>
-                                    </div>
-                                    <div class="alert alert-info border-0 bg-info bg-opacity-10 text-info small">
-                                        <i class="bi bi-info-circle me-1"></i> Stanice oběhne Zemi každých 90 minut.
-                                    </div>
-                                </div>
+                                <div id="astro-suggestions-list" class="suggestions-container d-none"></div>
                             </div>
                         </div>
                     </div>
                 </div>
 
-            </div>
+        <div id="astro-content" class="bento fade-in">
+            <section class="tile span-lg-8 text-center position-relative overflow-hidden">
+                <div class="position-absolute top-0 start-0 w-100 h-100"
+                    style="background: radial-gradient(circle at 50% 0%, rgba(100,200,255,0.1), transparent 70%); pointer-events: none;">
+                </div>
+
+                <h1 class="mb-2 fw-light display-5"><i class="bi bi-stars me-2 text-warning"></i>Pozorování
+                    hvězd</h1>
+                <p class="text-white-50 mb-5">Podmínky pro dnešní noc</p>
+
+                <div class="row align-items-center">
+                    <div class="col-md-6 mb-4 mb-md-0">
+                        <div class="star-score display-1" id="star-score">--%</div>
+                        <p class="fs-4 mt-2" id="star-verdict">Načítání...</p>
+                    </div>
+                    <div class="col-md-6">
+                        <ul class="list-unstyled text-start mx-auto" style="max-width: 300px;">
+                            <li
+                                class="d-flex justify-content-between mb-3 border-bottom border-white border-opacity-10 pb-2">
+                                <span><i class="bi bi-cloud me-2"></i>Oblačnost</span>
+                                <span class="fw-bold" id="astro-cloud">--%</span>
+                            </li>
+                            <li
+                                class="d-flex justify-content-between mb-3 border-bottom border-white border-opacity-10 pb-2">
+                                <span><i class="bi bi-moon-stars me-2"></i>Měsíc</span>
+                                <span class="fw-bold" id="astro-moon">--%</span>
+                            </li>
+                            <li class="d-flex justify-content-between mb-3">
+                                <span><i class="bi bi-eye me-2"></i>Viditelnost</span>
+                                <span class="fw-bold" id="astro-visibility">-- km</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section class="tile span-lg-4 text-center d-flex flex-column justify-content-center"
+                style="background-image: linear-gradient(to bottom, rgba(0,255,100,0.1), rgba(0,0,0,0.3)); border-color: rgba(0,255,100,0.3);">
+                <h3 class="mb-4 fw-light"><i class="bi bi-rainbow me-2"></i>Polární záře</h3>
+                <div class="mb-3">
+                    <span class="display-3 fw-bold" id="astro-kp">--</span>
+                    <span class="d-block text-white-50 small">KP Index</span>
+                </div>
+                <div class="progress mb-3" style="height: 10px; background: rgba(255,255,255,0.1);">
+                    <div id="kp-bar" class="progress-bar bg-success" role="progressbar" style="width: 0%"></div>
+                </div>
+                <p id="astro-aurora-text" class="mb-0 small opacity-75">
+                    Šance na viditelnost je momentálně nízká.
+                </p>
+            </section>
+
+            <section class="tile span-12">
+                <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap">
+                    <h2 class="fw-light mb-0"><i class="bi bi-rocket-takeoff me-2"></i>Mezinárodní vesmírná
+                        stanice (ISS)</h2>
+                    <span class="badge bg-danger rounded-pill pulse-animation" id="iss-live-badge">LIVE
+                        🔴</span>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-md-8">
+                        <div id="iss-map" class="rounded overflow-hidden" style="height: 400px; z-index: 1;">
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div
+                            class="h-100 d-flex flex-column justify-content-center p-3 rounded bg-black bg-opacity-25">
+                            <h4 class="mb-3">Aktuální poloha</h4>
+                            <div class="mb-4">
+                                <label class="small text-white-50">Zeměpisná šířka</label>
+                                <div class="font-monospace fs-5" id="iss-lat">--.----</div>
+                            </div>
+                            <div class="mb-4">
+                                <label class="small text-white-50">Zeměpisná délka</label>
+                                <div class="font-monospace fs-5" id="iss-lon">--.----</div>
+                            </div>
+                            <div class="mb-4">
+                                <label class="small text-white-50">Rychlost</label>
+                                <div class="font-monospace fs-5">27 600 km/h</div>
+                            </div>
+                            <div class="alert alert-info border-0 bg-info bg-opacity-10 text-info small">
+                                <i class="bi bi-info-circle me-1"></i> Stanice oběhne Zemi každých 90 minut.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
         </div>
     </div>
 

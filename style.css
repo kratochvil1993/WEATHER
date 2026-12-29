@@ -79,35 +79,6 @@ body {
   z-index: 1;
 }
 
-.glass:hover {
-  transform: translateY(-5px);
-}
-
-.glass-blob {
-    position: absolute;
-    width: 250px;
-    height: 250px;
-    background: var(--blob-color-1, var(--glass-accent));
-    filter: blur(80px);
-    border-radius: 50%;
-    z-index: -1;
-    opacity: 0.25;
-    pointer-events: none;
-    animation: glass-float 20s infinite linear;
-    /* Use variables for interactive movement and combining with animation scale */
-    transform: translate(var(--tx, 0), var(--ty, 0)) scale(calc(var(--s, 1) * var(--hover-s, 1)));
-    transition: transform 0.4s ease-out, opacity 0.5s ease;
-    will-change: transform;
-}
-
-@keyframes glass-float {
-    0% { top: -100px; left: -100px; --s: 1; }
-    25% { top: 60%; left: 80%; --s: 1.2; }
-    50% { top: 80%; left: -50px; --s: 0.8; }
-    75% { top: 10%; left: 60%; --s: 1.1; }
-    100% { top: -100px; left: -100px; --s: 1; }
-}
-
 /* Inner Glass Elements */
 .glass-light {
   background: rgba(255, 255, 255, 0.15);
@@ -790,4 +761,129 @@ i.bi {
 
 .leaflet-control-layers label span {
   color: #eee !important; 
+}
+
+/* ===== Bento vzhled ===== */
+.bento-page {
+  --tile-bg: rgba(10, 20, 40, 0.55);
+  --tile-border: rgba(255, 255, 255, 0.12);
+  --tile-radius: 20px;
+  --tile-gap: 12px;
+}
+
+.bento {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--tile-gap);
+  margin-bottom: 3rem;
+}
+
+.bento > * { grid-column: span 12; min-width: 0; }
+
+.tile {
+  background: var(--tile-bg);
+  border: 1px solid var(--tile-border);
+  border-radius: var(--tile-radius);
+  padding: 1.25rem;
+}
+
+.tile-title,
+.tile-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.tile-title { margin-bottom: 1rem; }
+
+.section-heading {
+  font-size: 1.25rem;
+  font-weight: 300;
+  margin: 0.5rem 0.25rem var(--tile-gap);
+}
+
+.hero { display: flex; flex-direction: column; }
+.hero-title { font-size: 1.25rem; font-weight: 300; }
+.hero #weather-content { margin-block: auto; }
+.hero-main { display: flex; align-items: center; justify-content: space-between; }
+.hero-temp { font-size: clamp(5rem, 14vw, 8rem); font-weight: 300; line-height: 1; margin: 0; }
+.hero-main #weather-icon { margin: 0 !important; }
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--tile-gap);
+}
+.stat { display: flex; flex-direction: column; justify-content: space-between; gap: 0.5rem; }
+.stat.half { grid-column: span 3; }
+.stat.third { grid-column: span 2; padding: 1rem 0.75rem; }
+.stat-value { font-size: 1.75rem; line-height: 1.2; }
+.stat-value small { font-size: 0.9rem; color: var(--text-muted); }
+.stat-value .stat-text { display: block; font-size: 1rem; }
+
+.stack { display: flex; flex-direction: column; gap: var(--tile-gap); }
+.stack > .tile:last-child { flex-grow: 1; }
+.outfit { display: flex; align-items: center; gap: 1.25rem; }
+
+.forecast-list { list-style: none; margin: 0; padding: 0; }
+.forecast-row {
+  display: grid;
+  grid-template-columns: 5.5rem 2rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.7rem 0;
+  border-top: 1px solid var(--tile-border);
+}
+.forecast-row:first-child { border-top: 0; }
+.forecast-row i { font-size: 1.4rem; color: var(--glass-accent); }
+.forecast-date,
+.forecast-desc,
+.forecast-range span { color: var(--text-muted); font-size: 0.85rem; }
+.forecast-range { text-align: right; min-width: 4.5rem; }
+.forecast-range span { margin-left: 0.5rem; }
+
+/* Jednotný vzhled vnitřních prvků bez rozmazávání */
+.bento-page .glass-light {
+  background: var(--tile-bg);
+  border-color: var(--tile-border);
+  border-radius: var(--tile-radius) !important;
+}
+.bento-page .glass-light:hover { background: rgba(10, 20, 40, 0.7); }
+.bento-page .btn-glass,
+.bento-page .glass-input,
+.bento-page .nav-pills .nav-link.active {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.bento-page .btn-glass:not(.active),
+.bento-page .glass-input:not(.active) { background-color: var(--tile-bg); }
+.bento-page .hourly-item { background: rgba(255, 255, 255, 0.07); padding: 1rem 0.5rem; min-width: 76px; }
+
+@media (min-width: 992px) {
+  .bento > .hero,
+  .bento > .stat-grid { grid-column: span 6; }
+  .bento > .forecast-tile { grid-column: span 5; }
+  .bento > .stack { grid-column: span 7; }
+}
+
+.page-title {
+  font-size: 1.75rem;
+  text-align: center;
+  margin-bottom: 1.25rem;
+}
+.bento > .span-6 { grid-column: span 6; }
+.bento > .section-heading { margin-bottom: 0; }
+.big-value { font-size: 2rem; font-weight: 600; margin: 0; }
+.bento-row { --bs-gutter-x: var(--tile-gap); --bs-gutter-y: var(--tile-gap); }
+.bento-page .map-controls {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+@media (min-width: 992px) {
+  .bento > .span-lg-4 { grid-column: span 4; }
+  .bento > .span-lg-6 { grid-column: span 6; }
+  .bento > .span-lg-8 { grid-column: span 8; }
 }

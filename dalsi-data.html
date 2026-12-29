@@ -29,11 +29,11 @@
     <!-- Chart.js -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="style.css?v=17">
-    <script src="script.js?v=18"></script>
+    <link rel="stylesheet" href="style.css?v=18">
+    <script src="script.js?v=19"></script>
 </head>
 
-<body>
+<body class="bento-page">
     <div class="video-background">
         <!-- Optional: Video or Image Background -->
         <div class="overlay"></div>
@@ -92,307 +92,298 @@
         </div>
     </div>
 
-    <div class="container Xd-flex Xflex-column Xalign-items-center Xjustify-content-center Xmin-vh-100 py-5 pt-2">
-        <div class="row Xw-100 justify-content-center">
-            <div class="col-lg-12">
-                <div class="glass p-4 p-md-5 text-white h-100">
-                    <h1 class="mb-4 fw-light text-center">Další meteorologická data</h1>
+    <div class="container py-5 pt-2">
+        <h1 class="page-title fw-light">Další meteorologická data</h1>
 
-                    <!-- Search Section -->
-                    <div class="row justify-content-center mb-4">
-                        <div class="col-lg-10 position-relative">
-                            <div class="d-flex flex-column flex-md-row align-items-center gap-2">
-                                <button class="btn btn-glass text-white text-nowrap" type="button"
-                                    id="current-location-btn">
-                                    <i class="bi bi-geo-alt-fill me-1"></i> Moje poloha
-                                </button>
-                                <div class="position-relative flex-grow-1 w-100">
-                                    <div class="input-group">
-                                        <input type="text" id="advanced-search-input"
-                                            class="form-control glass-input text-white" placeholder="Zadej místo"
-                                            aria-label="Hledat místo" autocomplete="off">
-                                        <button class="btn btn-glass" type="button" id="advanced-search-button">
-                                            <i class="bi bi-search"></i>
+        <div class="row justify-content-center mb-4">
+                                <div class="col-lg-7 position-relative">
+                                    <div class="d-flex flex-column flex-md-row align-items-center gap-2">
+                                        <button class="btn btn-glass text-white text-nowrap" type="button"
+                                            id="current-location-btn">
+                                            <i class="bi bi-geo-alt-fill me-1"></i> Moje poloha
                                         </button>
-                                        <button class="btn btn-glass" type="button" id="add-loc-advanced" disabled
-                                            title="Přidat vyhledané místo do oblíbených">
-                                            <i class="bi bi-plus-lg"></i>
-                                        </button>
-                                    </div>
-                                    <div id="advanced-suggestions-list" class="suggestions-container d-none"></div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-
-
-                    <div id="advanced-content" class="fade-in">
-                        <!-- UV Index Section -->
-                        <div class="row mb-5">
-                            <div class="col-12">
-                                <h2 class="mb-4 fw-light text-center"><i class="bi bi-sun me-2"></i>UV Index</h2>
-                                <div class="row g-4">
-                                    <div class="col-md-4">
-                                        <div class="glass-light p-4 rounded text-center h-100">
-                                            <p class="mb-2 small text-uppercase opacity-75">Aktuální UV Index</p>
-                                            <div class="display-3 fw-bold mb-2" id="uv-current">--</div>
-                                            <div class="badge rounded-pill px-3 py-2" id="uv-level">--</div>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-8">
-                                        <div class="glass-light p-4 rounded h-100">
-                                            <div class="chart-container" style="height: 250px;">
-                                                <canvas id="uvChart"></canvas>
+                                        <div class="position-relative flex-grow-1 w-100">
+                                            <div class="input-group">
+                                                <input type="text" id="advanced-search-input"
+                                                    class="form-control glass-input text-white" placeholder="Zadej místo"
+                                                    aria-label="Hledat místo" autocomplete="off">
+                                                <button class="btn btn-glass" type="button" id="advanced-search-button">
+                                                    <i class="bi bi-search"></i>
+                                                </button>
+                                                <button class="btn btn-glass" type="button" id="add-loc-advanced" disabled
+                                                    title="Přidat vyhledané místo do oblíbených">
+                                                    <i class="bi bi-plus-lg"></i>
+                                                </button>
                                             </div>
+                                            <div id="advanced-suggestions-list" class="suggestions-container d-none"></div>
                                         </div>
                                     </div>
                                 </div>
                             </div>
-                        </div>
 
-                        <!-- Atmospheric Pressure Section -->
-                        <div class="row mb-5">
-                            <div class="col-12">
-                                <h2 class="mb-4 fw-light text-center"><i class="bi bi-speedometer me-2"></i>Atmosférický
-                                    tlak</h2>
-                                <div class="row g-4">
-                                    <div class="col-md-4">
-                                        <div class="glass-light p-4 rounded text-center h-100">
-                                            <p class="mb-2 small text-uppercase opacity-75">Aktuální tlak</p>
-                                            <div class="h2 fw-bold mb-2" id="pressure-current">--</div>
-                                            <div class="d-flex align-items-center justify-content-center">
-                                                <i class="bi fs-3 me-2" id="pressure-trend-icon"></i>
-                                                <span class="small" id="pressure-trend-text">--</span>
+        <div id="advanced-content" class="fade-in">
+                                <!-- UV Index Section -->
+                                <div class="row mb-3">
+                                    <div class="col-12">
+                                        <h2 class="section-heading"><i class="bi bi-sun me-2"></i>UV Index</h2>
+                                        <div class="row g-3 bento-row">
+                                            <div class="col-md-4">
+                                                <div class="glass-light p-4 rounded text-center h-100">
+                                                    <p class="mb-2 small text-uppercase opacity-75">Aktuální UV Index</p>
+                                                    <div class="display-3 fw-bold mb-2" id="uv-current">--</div>
+                                                    <div class="badge rounded-pill px-3 py-2" id="uv-level">--</div>
+                                                </div>
                                             </div>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-8">
-                                        <div class="glass-light p-4 rounded h-100">
-                                            <div class="chart-container" style="height: 250px;">
-                                                <canvas id="pressureChart"></canvas>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Rainfall Section -->
-                        <div class="row mb-5">
-                            <div class="col-12">
-                                <h2 class="mb-4 fw-light text-center"><i class="bi bi-cloud-rain me-2"></i>Srážky</h2>
-                                <div class="row g-4">
-                                    <div class="col-md-4">
-                                        <div class="glass-light p-4 rounded text-center h-100">
-                                            <p class="mb-2 small text-uppercase opacity-75">Dnes</p>
-                                            <div class="h2 fw-bold mb-3" id="rain-today">--</div>
-                                            <p class="mb-2 small text-uppercase opacity-75">Tento měsíc</p>
-                                            <div class="h3 fw-bold" id="rain-month">--</div>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-8">
-                                        <div class="glass-light p-4 rounded h-100">
-                                            <div class="chart-container" style="height: 250px;">
-                                                <canvas id="rainfallChart"></canvas>
+                                            <div class="col-md-8">
+                                                <div class="glass-light p-4 rounded h-100">
+                                                    <div class="chart-container" style="height: 250px;">
+                                                        <canvas id="uvChart"></canvas>
+                                                    </div>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
-                            </div>
-                        </div>
 
-                        <!-- Wind Rose Section -->
-                        <div class="row mb-5">
-                            <div class="col-12">
-                                <h2 class="mb-4 fw-light text-center"><i class="bi bi-compass me-2"></i>Růžice větrů
-                                </h2>
-                                <div class="row g-4">
-                                    <div class="col-md-4">
-                                        <div
-                                            class="glass-light p-4 rounded text-center h-100 d-flex flex-column justify-content-center">
-                                            <p class="mb-2 small text-uppercase opacity-75">Dominantní směr</p>
-                                            <div class="h1 fw-bold mb-2" id="wind-dominant-direction">--</div>
-                                            <p class="small opacity-75">Průměrná rychlost</p>
-                                            <div class="h3 fw-bold" id="wind-avg-speed">--</div>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-8">
-                                        <div class="glass-light p-4 rounded h-100">
-                                            <div class="chart-container" style="height: 400px;">
-                                                <canvas id="windRoseChart"></canvas>
+                                <!-- Atmospheric Pressure Section -->
+                                <div class="row mb-3">
+                                    <div class="col-12">
+                                        <h2 class="section-heading"><i class="bi bi-speedometer me-2"></i>Atmosférický
+                                            tlak</h2>
+                                        <div class="row g-3 bento-row">
+                                            <div class="col-md-4">
+                                                <div class="glass-light p-4 rounded text-center h-100">
+                                                    <p class="mb-2 small text-uppercase opacity-75">Aktuální tlak</p>
+                                                    <div class="h2 fw-bold mb-2" id="pressure-current">--</div>
+                                                    <div class="d-flex align-items-center justify-content-center">
+                                                        <i class="bi fs-3 me-2" id="pressure-trend-icon"></i>
+                                                        <span class="small" id="pressure-trend-text">--</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-8">
+                                                <div class="glass-light p-4 rounded h-100">
+                                                    <div class="chart-container" style="height: 250px;">
+                                                        <canvas id="pressureChart"></canvas>
+                                                    </div>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
-                            </div>
-                        </div>
 
-                        <!-- Visibility Section -->
-                        <div class="row mb-5">
-                            <div class="col-12">
-                                <h2 class="mb-4 fw-light text-center"><i class="bi bi-eye me-2"></i>Viditelnost</h2>
-                                <div class="row g-4">
-                                    <div class="col-md-4">
-                                        <div class="glass-light p-4 rounded text-center h-100">
-                                            <p class="mb-2 small text-uppercase opacity-75">Aktuální viditelnost</p>
-                                            <div class="h1 fw-bold mb-2" id="visibility-current">--</div>
-                                            <div class="badge rounded-pill px-3 py-2" id="visibility-level">--</div>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-8">
-                                        <div class="glass-light p-4 rounded h-100">
-                                            <div class="chart-container" style="height: 250px;">
-                                                <canvas id="visibilityChart"></canvas>
+                                <!-- Rainfall Section -->
+                                <div class="row mb-3">
+                                    <div class="col-12">
+                                        <h2 class="section-heading"><i class="bi bi-cloud-rain me-2"></i>Srážky</h2>
+                                        <div class="row g-3 bento-row">
+                                            <div class="col-md-4">
+                                                <div class="glass-light p-4 rounded text-center h-100">
+                                                    <p class="mb-2 small text-uppercase opacity-75">Dnes</p>
+                                                    <div class="h2 fw-bold mb-3" id="rain-today">--</div>
+                                                    <p class="mb-2 small text-uppercase opacity-75">Tento měsíc</p>
+                                                    <div class="h3 fw-bold" id="rain-month">--</div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-8">
+                                                <div class="glass-light p-4 rounded h-100">
+                                                    <div class="chart-container" style="height: 250px;">
+                                                        <canvas id="rainfallChart"></canvas>
+                                                    </div>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
-                            </div>
-                        </div>
 
-                        <!-- Dew Point Section -->
-                        <div class="row mb-5">
-                            <div class="col-12">
-                                <h2 class="mb-4 fw-light text-center"><i class="bi bi-droplet-half me-2"></i>Rosný bod
-                                </h2>
-                                <div class="row g-4">
-                                    <div class="col-md-4">
-                                        <div class="glass-light p-4 rounded text-center h-100">
-                                            <p class="mb-2 small text-uppercase opacity-75">Aktuální rosný bod</p>
-                                            <div class="h1 fw-bold mb-2" id="dewpoint-current">--</div>
-                                            <div class="badge rounded-pill px-3 py-2" id="dewpoint-comfort">--</div>
-                                            <p class="small opacity-75 mt-3">Teplota: <span id="actual-temp">--</span>°C
-                                            </p>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-8">
-                                        <div class="glass-light p-4 rounded h-100">
-                                            <div class="chart-container" style="height: 250px;">
-                                                <canvas id="dewpointChart"></canvas>
+                                <!-- Wind Rose Section -->
+                                <div class="row mb-3">
+                                    <div class="col-12">
+                                        <h2 class="section-heading"><i class="bi bi-compass me-2"></i>Růžice větrů
+                                        </h2>
+                                        <div class="row g-3 bento-row">
+                                            <div class="col-md-4">
+                                                <div
+                                                    class="glass-light p-4 rounded text-center h-100 d-flex flex-column justify-content-center">
+                                                    <p class="mb-2 small text-uppercase opacity-75">Dominantní směr</p>
+                                                    <div class="h1 fw-bold mb-2" id="wind-dominant-direction">--</div>
+                                                    <p class="small opacity-75">Průměrná rychlost</p>
+                                                    <div class="h3 fw-bold" id="wind-avg-speed">--</div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-8">
+                                                <div class="glass-light p-4 rounded h-100">
+                                                    <div class="chart-container" style="height: 400px;">
+                                                        <canvas id="windRoseChart"></canvas>
+                                                    </div>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
-                            </div>
-                        </div>
 
-                        <!-- Apparent Temperature Section -->
-                        <div class="row mb-5">
-                            <div class="col-12">
-                                <h2 class="mb-4 fw-light text-center"><i class="bi bi-thermometer-sun me-2"></i>Pocitová
-                                    teplota</h2>
-                                <div class="row g-4">
-                                    <div class="col-md-4">
-                                        <div class="glass-light p-4 rounded text-center h-100">
-                                            <p class="mb-2 small text-uppercase opacity-75">Pocitová teplota</p>
-                                            <div class="h1 fw-bold mb-2" id="apparent-temp-current">--</div>
-                                            <p class="small opacity-75 mb-1">Skutečná: <span id="real-temp">--</span>°C
-                                            </p>
-                                            <p class="small opacity-75">Rozdíl: <span id="temp-difference">--</span>°C
-                                            </p>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-8">
-                                        <div class="glass-light p-4 rounded h-100">
-                                            <div class="chart-container" style="height: 250px;">
-                                                <canvas id="apparentTempChart"></canvas>
+                                <!-- Visibility Section -->
+                                <div class="row mb-3">
+                                    <div class="col-12">
+                                        <h2 class="section-heading"><i class="bi bi-eye me-2"></i>Viditelnost</h2>
+                                        <div class="row g-3 bento-row">
+                                            <div class="col-md-4">
+                                                <div class="glass-light p-4 rounded text-center h-100">
+                                                    <p class="mb-2 small text-uppercase opacity-75">Aktuální viditelnost</p>
+                                                    <div class="h1 fw-bold mb-2" id="visibility-current">--</div>
+                                                    <div class="badge rounded-pill px-3 py-2" id="visibility-level">--</div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-8">
+                                                <div class="glass-light p-4 rounded h-100">
+                                                    <div class="chart-container" style="height: 250px;">
+                                                        <canvas id="visibilityChart"></canvas>
+                                                    </div>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
-                            </div>
-                        </div>
 
-                        <!-- Cloud Cover Section -->
-                        <div class="row mb-5">
-                            <div class="col-12">
-                                <h2 class="mb-4 fw-light text-center"><i class="bi bi-clouds me-2"></i>Oblačnost</h2>
-                                <div class="row g-4">
-                                    <div class="col-md-4">
-                                        <div class="glass-light p-4 rounded text-center h-100">
-                                            <p class="mb-2 small text-uppercase opacity-75">Celková oblačnost</p>
-                                            <div class="h1 fw-bold mb-3" id="cloud-cover-current">--</div>
-                                            <p class="small opacity-75 mb-1">Nízká: <span id="cloud-low">--</span>%</p>
-                                            <p class="small opacity-75 mb-1">Střední: <span id="cloud-mid">--</span>%
-                                            </p>
-                                            <p class="small opacity-75">Vysoká: <span id="cloud-high">--</span>%</p>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-8">
-                                        <div class="glass-light p-4 rounded h-100">
-                                            <div class="chart-container" style="height: 250px;">
-                                                <canvas id="cloudCoverChart"></canvas>
+                                <!-- Dew Point Section -->
+                                <div class="row mb-3">
+                                    <div class="col-12">
+                                        <h2 class="section-heading"><i class="bi bi-droplet-half me-2"></i>Rosný bod
+                                        </h2>
+                                        <div class="row g-3 bento-row">
+                                            <div class="col-md-4">
+                                                <div class="glass-light p-4 rounded text-center h-100">
+                                                    <p class="mb-2 small text-uppercase opacity-75">Aktuální rosný bod</p>
+                                                    <div class="h1 fw-bold mb-2" id="dewpoint-current">--</div>
+                                                    <div class="badge rounded-pill px-3 py-2" id="dewpoint-comfort">--</div>
+                                                    <p class="small opacity-75 mt-3">Teplota: <span id="actual-temp">--</span>°C
+                                                    </p>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-8">
+                                                <div class="glass-light p-4 rounded h-100">
+                                                    <div class="chart-container" style="height: 250px;">
+                                                        <canvas id="dewpointChart"></canvas>
+                                                    </div>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
-                            </div>
-                        </div>
 
-                        <!-- Solar Radiation Section -->
-                        <div class="row mb-5">
-                            <div class="col-12">
-                                <h2 class="mb-4 fw-light text-center"><i class="bi bi-brightness-high me-2"></i>Sluneční
-                                    záření</h2>
-                                <div class="row g-4">
-                                    <div class="col-md-4">
-                                        <div class="glass-light p-4 rounded text-center h-100">
-                                            <p class="mb-2 small text-uppercase opacity-75">Aktuální záření</p>
-                                            <div class="h2 fw-bold mb-2" id="solar-current">--</div>
-                                            <p class="small opacity-75 mb-3">Přímé: <span id="solar-direct">--</span>
-                                                W/m²</p>
-                                            <div class="badge rounded-pill px-3 py-2" id="solar-potential">--</div>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-8">
-                                        <div class="glass-light p-4 rounded h-100">
-                                            <div class="chart-container" style="height: 250px;">
-                                                <canvas id="solarChart"></canvas>
+                                <!-- Apparent Temperature Section -->
+                                <div class="row mb-3">
+                                    <div class="col-12">
+                                        <h2 class="section-heading"><i class="bi bi-thermometer-sun me-2"></i>Pocitová
+                                            teplota</h2>
+                                        <div class="row g-3 bento-row">
+                                            <div class="col-md-4">
+                                                <div class="glass-light p-4 rounded text-center h-100">
+                                                    <p class="mb-2 small text-uppercase opacity-75">Pocitová teplota</p>
+                                                    <div class="h1 fw-bold mb-2" id="apparent-temp-current">--</div>
+                                                    <p class="small opacity-75 mb-1">Skutečná: <span id="real-temp">--</span>°C
+                                                    </p>
+                                                    <p class="small opacity-75">Rozdíl: <span id="temp-difference">--</span>°C
+                                                    </p>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-8">
+                                                <div class="glass-light p-4 rounded h-100">
+                                                    <div class="chart-container" style="height: 250px;">
+                                                        <canvas id="apparentTempChart"></canvas>
+                                                    </div>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
-                            </div>
-                        </div>
 
-                        <!-- Snow Depth Section -->
-                        <div class="row mb-5">
-                            <div class="col-12">
-                                <h2 class="mb-4 fw-light text-center"><i class="bi bi-snow me-2"></i>Sníh</h2>
-                                <div class="row g-4">
-                                    <div class="col-md-4">
-                                        <div class="glass-light p-4 rounded text-center h-100">
-                                            <p class="mb-2 small text-uppercase opacity-75">Výška sněhu</p>
-                                            <div class="h1 fw-bold mb-3" id="snow-depth-current">--</div>
-                                            <p class="mb-2 small text-uppercase opacity-75">Nový sníh (24h)</p>
-                                            <div class="h3 fw-bold" id="snow-new">--</div>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-8">
-                                        <div class="glass-light p-4 rounded h-100">
-                                            <div class="chart-container" style="height: 250px;">
-                                                <canvas id="snowChart"></canvas>
+                                <!-- Cloud Cover Section -->
+                                <div class="row mb-3">
+                                    <div class="col-12">
+                                        <h2 class="section-heading"><i class="bi bi-clouds me-2"></i>Oblačnost</h2>
+                                        <div class="row g-3 bento-row">
+                                            <div class="col-md-4">
+                                                <div class="glass-light p-4 rounded text-center h-100">
+                                                    <p class="mb-2 small text-uppercase opacity-75">Celková oblačnost</p>
+                                                    <div class="h1 fw-bold mb-3" id="cloud-cover-current">--</div>
+                                                    <p class="small opacity-75 mb-1">Nízká: <span id="cloud-low">--</span>%</p>
+                                                    <p class="small opacity-75 mb-1">Střední: <span id="cloud-mid">--</span>%
+                                                    </p>
+                                                    <p class="small opacity-75">Vysoká: <span id="cloud-high">--</span>%</p>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-8">
+                                                <div class="glass-light p-4 rounded h-100">
+                                                    <div class="chart-container" style="height: 250px;">
+                                                        <canvas id="cloudCoverChart"></canvas>
+                                                    </div>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
-                            </div>
-                        </div>
+
+                                <!-- Solar Radiation Section -->
+                                <div class="row mb-3">
+                                    <div class="col-12">
+                                        <h2 class="section-heading"><i class="bi bi-brightness-high me-2"></i>Sluneční
+                                            záření</h2>
+                                        <div class="row g-3 bento-row">
+                                            <div class="col-md-4">
+                                                <div class="glass-light p-4 rounded text-center h-100">
+                                                    <p class="mb-2 small text-uppercase opacity-75">Aktuální záření</p>
+                                                    <div class="h2 fw-bold mb-2" id="solar-current">--</div>
+                                                    <p class="small opacity-75 mb-3">Přímé: <span id="solar-direct">--</span>
+                                                        W/m²</p>
+                                                    <div class="badge rounded-pill px-3 py-2" id="solar-potential">--</div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-8">
+                                                <div class="glass-light p-4 rounded h-100">
+                                                    <div class="chart-container" style="height: 250px;">
+                                                        <canvas id="solarChart"></canvas>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Snow Depth Section -->
+                                <div class="row mb-3">
+                                    <div class="col-12">
+                                        <h2 class="section-heading"><i class="bi bi-snow me-2"></i>Sníh</h2>
+                                        <div class="row g-3 bento-row">
+                                            <div class="col-md-4">
+                                                <div class="glass-light p-4 rounded text-center h-100">
+                                                    <p class="mb-2 small text-uppercase opacity-75">Výška sněhu</p>
+                                                    <div class="h1 fw-bold mb-3" id="snow-depth-current">--</div>
+                                                    <p class="mb-2 small text-uppercase opacity-75">Nový sníh (24h)</p>
+                                                    <div class="h3 fw-bold" id="snow-new">--</div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-8">
+                                                <div class="glass-light p-4 rounded h-100">
+                                                    <div class="chart-container" style="height: 250px;">
+                                                        <canvas id="snowChart"></canvas>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
 
 
-                        <div id="loading-advanced" class="text-center d-none mt-5">
-                            <div class="spinner-border text-light" role="status">
-                                <span class="visually-hidden">Načítání dat...</span>
+                                <div id="loading-advanced" class="text-center d-none mt-5">
+                                    <div class="spinner-border text-light" role="status">
+                                        <span class="visually-hidden">Načítání dat...</span>
+                                    </div>
+                                </div>
+                                <div id="error-advanced" class="alert alert-danger d-none mt-3" role="alert">
+                                    Nepodařilo se načíst data.
+                                </div>
                             </div>
-                        </div>
-                        <div id="error-advanced" class="alert alert-danger d-none mt-3" role="alert">
-                            Nepodařilo se načíst data.
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
     </div>
 
     <!-- Bootstrap 5 JS Bundle -->
