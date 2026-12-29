@@ -887,3 +887,26 @@ i.bi {
   .bento > .span-lg-6 { grid-column: span 6; }
   .bento > .span-lg-8 { grid-column: span 8; }
 }
+
+/* ===== Barvy dlaždic podle počasí (proměnné nastavuje updateTheme) ===== */
+.bento-page {
+  --tile-solid: color-mix(in srgb, var(--bg-gradient-start) 45%, #080c18);
+  --tile-bg: color-mix(in srgb, var(--tile-solid) 72%, transparent);
+  --tile-border: color-mix(in srgb, var(--glass-accent) 22%, transparent);
+}
+
+.bento-page .tile-title,
+.bento-page .tile-label,
+.bento-page .tile-title i,
+.bento-page .section-heading i {
+  color: color-mix(in srgb, var(--glass-accent) 80%, transparent);
+}
+
+.bento-page .app-header { background: color-mix(in srgb, var(--tile-solid) 60%, transparent); }
+.bento-page .glass-light:hover { background: var(--tile-solid); }
+
+.bento-page .suggestions-container,
+.bento-page .leaflet-bar a,
+.bento-page .leaflet-control-layers {
+  background-color: var(--tile-solid) !important;
+}

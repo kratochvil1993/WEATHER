@@ -1320,7 +1320,8 @@ document.addEventListener("DOMContentLoaded", () => {
   let currentFrameIndex = 0;
   let isPlaying = false;
 
-  let mapInitialized = false;
+  let mapObserver = null;
+  let mapTarget = null; // poslední požadované místo
 
   // --- INITIALIZATION LOGIC ---
   
@@ -1475,6 +1476,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const mapContainer = document.getElementById("weather-map");
     if (!mapContainer) return;
 
+    // Mapa se vytvoří až po odscrollování, proto si pamatujeme poslední místo
+    mapTarget = { lat, lon, name };
+
     if (weatherMap) {
       weatherMap.setView([lat, lon], 8);
       
@@ -1525,11 +1529,13 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    const observer = new IntersectionObserver(
+    if (mapObserver) return; // už čekáme na zobrazení mapy
+
+    mapObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting && !mapInitialized) {
-            mapInitialized = true;
+          if (entry.isIntersecting && !weatherMap) {
+            const { lat, lon, name } = mapTarget;
 
             weatherMap = L.map("weather-map", {
               minZoom: 4,
@@ -1562,14 +1568,14 @@ document.addEventListener("DOMContentLoaded", () => {
               initRadarAnimation();
             }, 300);
 
-            observer.disconnect();
+            mapObserver.disconnect();
           }
         });
       },
       { threshold: 0.1 }
     );
 
-    observer.observe(mapContainer);
+    mapObserver.observe(mapContainer);
   }
 
   /**
