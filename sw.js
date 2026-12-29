@@ -1,4 +1,4 @@
-const CACHE_NAME = "weather-app-v10";
+const CACHE_NAME = "weather-app-v11";
 const ASSETS_TO_CACHE = [
   "./",
   "index.html",
@@ -7,8 +7,8 @@ const ASSETS_TO_CACHE = [
   "teploty.html",
   "dalsi-data.html",
   "statistiky.html",
-  "style.css?v=19",
-  "script.js?v=20",
+  "style.css?v=20",
+  "script.js?v=21",
   "images/logo.webp",
   "fav/site.webmanifest",
   "fav/favicon-96x96.png",

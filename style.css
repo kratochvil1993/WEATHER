@@ -910,3 +910,33 @@ i.bi {
 .bento-page .leaflet-control-layers {
   background-color: var(--tile-solid) !important;
 }
+
+/* ===== Vyhledávací pole: rámeček a záře patří celé skupině ===== */
+.bento-page .input-group {
+  background: var(--tile-bg);
+  border: 1px solid var(--tile-border);
+  border-radius: 30px;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.bento-page .input-group:focus-within,
+.bento-page .input-group:has(.glass-input.active) {
+  border-color: var(--glass-accent);
+  box-shadow: 0 0 15px var(--glow-color);
+}
+
+.bento-page .input-group > .glass-input,
+.bento-page .input-group > .btn-glass {
+  background-color: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  transform: none;
+}
+
+.bento-page .input-group > .btn-glass {
+  border-left: 1px solid var(--tile-border) !important;
+}
+
+.bento-page .input-group > .btn-glass:not(:disabled):hover {
+  background-color: var(--glass-hover-bg) !important;
+}
